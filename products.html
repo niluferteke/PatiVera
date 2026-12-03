@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürünler | PatiVera</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        🐾 Evcil dostlarınız için en iyisi 💚
+        <span>Ücretsiz Kargo | 7/24 Destek</span>
+    </div>
+
+    <header>
+        <div class="logo">
+            🐾 PatiVera
+            <small>Pet Shop & Yaşam</small>
+        </div>
+
+        <nav>
+            <a href="index.html">Ana Sayfa</a>
+            <a href="products.html" class="active">Ürünler</a>
+            <a href="about.html">Hakkımızda</a>
+            <a href="contact.html">İletişim</a>
+        </nav>
+
+        <div class="header-icons">
+            <span>♡</span>
+            <span>🛒 <span id="cartCount">0</span></span>
+        </div>
+    </header>
+
+    <main>
+        <section class="products-section">
+
+            <h1>Patili Dostlarımız İçin Alışveriş</h1>
+
+            <p class="products-description">
+                Onların mutluluğu için özenle seçilmiş ürünler.
+            </p>
+
+            <!-- KATEGORİLER -->
+            <section id="categoryView">
+                <h2 class="category-heading">Alışveriş Kategorileri</h2>
+                <div class="category-container" id="categoryContainer"></div>
+            </section>
+
+            <!-- KATEGORİ DETAYI -->
+            <section id="categoryDetailView" hidden>
+
+                <button type="button" id="backToCategories">
+                    ← Kategorilere Dön
+                </button>
+
+                <div class="category-detail">
+                    <img id="selectedCategoryImage"
+                         src=""
+                         alt="Kategori görseli">
+
+                    <div class="category-detail-content">
+                        <h2 id="selectedCategoryTitle"></h2>
+                        <p id="selectedCategoryDescription"></p>
+
+                        <button type="button" id="showCategoryProducts">
+                            Ürünler
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ÜRÜNLER -->
+            <section id="productView" hidden>
+
+                <button type="button" id="backToCategoryDetail">
+                    ← Kategoriye Dön
+                </button>
+
+                <h2 id="productListTitle"></h2>
+
+                <div class="product-tools">
+                    <input type="text"
+                           id="searchInput"
+                           placeholder="Ürün ara...">
+                </div>
+
+                <div class="product-container" id="productContainer"></div>
+            </section>
+
+            <!-- FAVORİLER -->
+            <section class="favorites-section">
+                <h2>♥ Favori Ürünlerim</h2>
+                <div class="product-container" id="favoriteContainer"></div>
+            </section>
+
+            <!-- ÜRÜN DETAY PENCERESİ -->
+            <div id="productModal" class="product-modal">
+
+                <div class="product-modal-content">
+
+                    <button type="button"
+                            class="modal-close"
+                            onclick="closeProductModal()">
+                        ×
+                    </button>
+
+                    <img id="modalImage" src="" alt="Ürün görseli">
+
+                    <div class="modal-details">
+                        <h2 id="modalName"></h2>
+                        <p id="modalCategory"></p>
+                        <h3 id="modalPrice"></h3>
+                        <p id="modalDescription"></p>
+
+                        <button type="button" id="modalFavoriteButton">
+                            ♡ Favorilere Ekle
+                        </button>
+
+                        <button type="button" id="modalCartButton">
+                            🛒 Sepete Ekle
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SEPET -->
+            <section class="cart-section">
+
+                <h2>🛒 Alışveriş Sepetim</h2>
+
+                <div id="cartItems">
+                    Sepetiniz henüz boş.
+                </div>
+
+                <h3>
+                    Toplam:
+                    <span id="cartTotal">0</span> TL
+                </h3>
+
+                <button id="checkoutButton" type="button">
+                    Alışverişi Tamamla
+                </button>
+
+            </section>
+
+        </section>
+    </main>
+
+    <footer>
+        <h2>PatiVera 🐾</h2>
+        <p>Evcil dostlarımız için sevgiyle seçilmiş ürünler.</p>
+        <p>© 2026 PatiVera. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        document.getElementById("checkoutButton").addEventListener("click", function() {
+            window.location.href = "checkout.html";
+        });
+    </script>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

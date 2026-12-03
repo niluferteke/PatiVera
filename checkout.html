@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f6ef;
+        color: #344638;
+    }
+
+    header {
+        background: #355b43;
+        color: white;
+        text-align: center;
+        padding: 28px;
+    }
+
+    header h1 {
+        font-size: 32px;
+        margin: 0;
+    }
+
+    .checkout-container {
+        max-width: 1050px;
+        margin: 35px auto;
+        padding: 25px;
+    }
+
+    .checkout-card {
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.06);
+    }
+
+    h2 {
+        color: #355b43;
+        margin-top: 0;
+    }
+
+    .order-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .order-table th {
+        background: #e8efe5;
+        padding: 15px;
+        text-align: left;
+    }
+
+    .order-table td {
+        padding: 14px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .product-photo {
+        width: 75px;
+        height: 75px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .total-box {
+        text-align: right;
+        font-size: 22px;
+        font-weight: bold;
+        color: #355b43;
+        margin-top: 20px;
+    }
+
+    label {
+        display: block;
+        margin: 15px 0 7px;
+        font-weight: bold;
+    }
+
+    input:not([type="radio"]), textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #d9dfd5;
+        border-radius: 9px;
+        font-size: 15px;
+    }
+
+    textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .payment-option {
+        background: #f3f7f0;
+        padding: 15px;
+        border-radius: 10px;
+        margin: 12px 0;
+    }
+
+    .payment-option label {
+        display: inline;
+        margin-left: 8px;
+    }
+
+    button {
+        background: #355b43;
+        color: white;
+        border: none;
+        padding: 15px 25px;
+        border-radius: 9px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    button:hover {
+        background: #264632;
+    }
+
+    button:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+
+    .back-link {
+        color: #355b43;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    #orderMessage {
+        text-align: center;
+        color: #355b43;
+        font-size: 18px;
+    }
+
+    @media(max-width: 650px) {
+        .checkout-container {
+            padding: 12px;
+        }
+
+        .checkout-card {
+            padding: 14px;
+            overflow-x: auto;
+        }
+
+        .order-table {
+            min-width: 550px;
+        }
+    }
+</style>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PatiVera | Sipariş ve Ödeme</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🐾 PatiVera</h1>
+        <p>Sipariş ve Ödeme</p>
+    </header>
+
+    <main class="checkout-container">
+
+        <h2>🛒 Sipariş Özeti</h2>
+
+        <div id="checkoutProducts"></div>
+
+
+
+<main class="checkout-container">
+
+    <!-- TESLİMAT BİLGİLERİ -->
+    <section class="checkout-card">
+        <h2>📦 Teslimat Bilgileri</h2>
+
+        <form id="checkoutForm">
+
+            <label>Ad Soyad</label>
+            <input type="text" id="customerName"
+                   placeholder="Adınız ve soyadınız" required>
+
+            <label>Telefon</label>
+            <input type="tel" id="customerPhone"
+                   placeholder="05XXXXXXXXX" required>
+
+            <label>Teslimat Adresi</label>
+            <textarea id="customerAddress"
+                      placeholder="Açık adresinizi giriniz"
+                      required></textarea>
+
+            <h2>💳 Ödeme Yöntemi</h2>
+
+            <div class="payment-option">
+                <input type="radio" name="payment"
+                       value="Kapıda Ödeme" checked>
+                <label>Kapıda Ödeme</label>
+            </div>
+
+            <div class="payment-option">
+                <input type="radio" name="payment"
+                       value="Kart ile Ödeme (Demo)">
+                <label>Kart ile Ödeme (Demo)</label>
+            </div>
+
+<div id="cardDetails" style="display: none; margin-top: 20px;">
+
+    <h3>💳 Kart Bilgileri</h3>
+
+    <label>Kart Üzerindeki Ad Soyad</label>
+    <input type="text" id="cardName"
+           placeholder="Ad Soyad">
+
+    <label>Kart Numarası</label>
+    <input type="text" id="cardNumber"
+           placeholder="0000 0000 0000 0000"
+           maxlength="19">
+
+    <label>Son Kullanma Tarihi</label>
+    <input type="text" id="cardExpiry"
+           placeholder="AA/YY" maxlength="5">
+
+    <label>Güvenlik Kodu (CVV)</label>
+    <input type="password" id="cardCVV"
+           placeholder="123" maxlength="4">
+
+
+</div>
+
+
+        </form>
+    </section>
+
+    <!-- SİPARİŞ ÖZETİ -->
+    <section class="checkout-card">
+        <h2>🛒 Sipariş Özeti</h2>
+
+        <div id="checkoutProducts"></div>
+
+        <div class="total-box">
+            Genel Toplam:
+            <span id="checkoutTotal">0</span> TL
+        </div>
+
+        <button type="submit" form="checkoutForm">
+            Siparişi Onayla
+        </button>
+
+        <div id="orderMessage"></div>
+
+        <p>
+            <a class="back-link" href="products.html">
+                ← Alışverişe Geri Dön
+            </a>
+        </p>
+    </section>
+
+</main>
+
+
+
+       
+
+    <script src="js/checkout.js"></script>
+
+</body>
+</html>
+
